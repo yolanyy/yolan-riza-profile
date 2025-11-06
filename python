@@ -1,0 +1,297 @@
+import os, zipfile, textwrap, json, pathlib
+
+project_dir = "/mnt/data/yolan-riza-profile"
+os.makedirs(project_dir + "/src", exist_ok=True)
+
+# package.json
+package_json = {
+  "name": "yolan-riza-profile",
+  "version": "1.0.0",
+  "private": True,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^0.469.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.14",
+    "vite": "^5.4.8"
+  }
+}
+with open(f"{project_dir}/package.json", "w") as f:
+    json.dump(package_json, f, indent=2)
+
+# index.html
+index_html = """<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Profil romantis-lucu Yolan untuk Riza" />
+    <title>Untuk Riza — Yolan</title>
+  </head>
+  <body class="min-h-screen bg-neutral-950">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+"""
+open(f"{project_dir}/index.html","w").write(index_html)
+
+# vite.config.js
+vite_config = """import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})
+"""
+open(f"{project_dir}/vite.config.js","w").write(vite_config)
+
+# postcss.config.js
+postcss_config = """export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+"""
+open(f"{project_dir}/postcss.config.js","w").write(postcss_config)
+
+# tailwind.config.js
+tailwind_config = """/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
+  theme: { extend: {} },
+  plugins: [],
+}
+"""
+open(f"{project_dir}/tailwind.config.js","w").write(tailwind_config)
+
+# src/index.css
+index_css = """@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { scroll-behavior: smooth; }
+"""
+open(f"{project_dir}/src/index.css","w").write(index_css)
+
+# src/main.jsx
+main_jsx = """import React from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+)
+"""
+open(f"{project_dir}/src/main.jsx","w").write(main_jsx)
+
+# src/App.jsx
+app_jsx = r"""import React from 'react'
+import { motion } from 'framer-motion'
+import { Moon, Heart, Music2, Soup, Shirt, Footprints, CupSoda, Building2, MapPin, Baby, Smile, MessageCircle } from 'lucide-react'
+
+export default function App() {
+  const accent = "from-fuchsia-500 via-pink-500 to-violet-500"
+  const card = "bg-white/80 dark:bg-white/10 backdrop-blur-md shadow-xl rounded-2xl border border-white/20"
+
+  const Item = ({ label, value }) => (
+    <div className="flex items-start gap-3">
+      <span className="text-sm text-neutral-500 dark:text-neutral-300 min-w-28 font-medium">{label}</span>
+      <span className="text-neutral-900 dark:text-neutral-100">{value}</span>
+    </div>
+  )
+
+  return (
+    <div className="min-h-screen bg-neutral-950 text-neutral-100 relative overflow-hidden">
+      {/* soft stars background */}
+      <div className="absolute inset-0 -z-10 pointer-events-none">
+        <svg className="w-full h-full opacity-30" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="g" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          {Array.from({length: 70}).map((_, i) => (
+            <circle key={i} cx={Math.random()*100+"%"} cy={Math.random()*100+"%"} r={Math.random()*1.6+0.3} fill="url(#g)" />
+          ))}
+        </svg>
+      </div>
+
+      {/* Hero */}
+      <header className="px-6 py-16 md:py-24">
+        <div className="max-w-5xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className={`inline-flex items-center gap-3 px-4 py-2 rounded-full bg-gradient-to-r ${accent} text-white text-sm shadow-lg`}
+          >
+            <Moon className="w-4 h-4" />
+            <span>Moon-lover on duty • Bybit (Remote)</span>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.6 }}
+            className="mt-6 text-4xl md:text-6xl font-extrabold tracking-tight"
+          >
+            Yolan <span className="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-violet-400">Maulana</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="mt-4 text-neutral-300 max-w-2xl mx-auto"
+          >
+            Lahir 12 Juni 2001. Kerja di <b>Bybit</b> bagian transaksi keuangan. Bybit berkantor pusat di <b>Dubai &amp; Singapura</b>. 
+            Hati domisili Indonesia—dan sedang mempertimbangkan pindah sementara ke orang yang baca halaman ini 😉.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="mt-8 flex flex-wrap justify-center gap-3"
+          >
+            <a href="#untuk-riza"
+              className={`px-5 py-3 rounded-xl bg-gradient-to-r ${accent} text-white font-semibold shadow-lg hover:scale-[1.02] transition`}
+            >
+              <Heart className="inline-block w-4 h-4 mr-2" /> Untuk Riza
+            </a>
+            <button onClick={() => window.print()} className={`px-5 py-3 rounded-xl ${card} text-neutral-900 dark:text-white hover:scale-[1.02] transition`}>
+              Simpan sebagai PDF
+            </button>
+          </motion.div>
+        </div>
+      </header>
+
+      {/* Main content */}
+      <main className="px-6 pb-24">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-6">
+          {/* Left column */}
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className={`p-6 ${card}`}>
+            <h2 className="text-xl font-bold mb-4 flex items-center gap-2"><MapPin className="w-5 h-5"/>Tentang Aku</h2>
+            <div className="space-y-3 text-sm">
+              <Item label="Nama" value="Yolan Maulana" />
+              <Item label="Tanggal Lahir" value="12 Juni 2001" />
+              <Item label="Kerja" value={<span>Bybit • Transaksi Keuangan (Remote)</span>} />
+              <Item label="HQ Perusahaan" value="Dubai & Singapura" />
+              <Item label="Domisili" value="Indonesia" />
+              <Item label="Keluarga" value="Anak ke‑3 dari 3 bersaudara; jarang chat tapi kompak soal bisnis" />
+              <Item label="Orang Tua" value="Sehat & menikmati hidup" />
+            </div>
+          </motion.section>
+
+          {/* Middle column */}
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05, duration: 0.6 }} className={`p-6 ${card}`}>
+            <h2 className="text-xl font-bold mb-4 flex items-center gap-2"><Moon className="w-5 h-5"/>Hobi & Suka</h2>
+            <ul className="space-y-3 text-neutral-100/90">
+              <li className="flex gap-3"><Moon className="w-5 h-5 text-fuchsia-400"/>Menatap bulan dari kota mana saja—karena bulan nggak pernah ninggalin pesan di-read.</li>
+              <li className="flex gap-3"><Soup className="w-5 h-5 text-fuchsia-400"/>Mie ayam versi mie kecil (yang gede itu kayak cinta berlebihan—kurang masuk 😅).</li>
+              <li className="flex gap-3"><Music2 className="w-5 h-5 text-fuchsia-400"/>Playlist hidup: CAS, The Neighbourhood, The Lumineers—vibes film indie.</li>
+              <li className="flex gap-3"><CupSoda className="w-5 h-5 text-fuchsia-400"/>Pristine pH 8.8—katanya lebih seger; mungkin karena diminum sambil mikirin kamu.</li>
+              <li className="flex gap-3"><Smile className="w-5 h-5 text-fuchsia-400"/>Hobi tambahan: overthinking HD sambil pura‑pura meditasi, dan ketawa duluan sebelum punchline.</li>
+              <li className="flex gap-3"><MessageCircle className="w-5 h-5 text-fuchsia-400"/>Suka orang bawel yang tulus—bikin hari biasa jadi berisik yang menenangkan.</li>
+            </ul>
+          </motion.section>
+
+          {/* Right column */}
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.6 }} className={`p-6 ${card}`}>
+            <h2 className="text-xl font-bold mb-4 flex items-center gap-2"><Heart className="w-5 h-5"/>Pribadi & Nilai</h2>
+            <ul className="space-y-3 text-neutral-100/90">
+              <li>Seneng hal kecil, ilfeel kalau nggak dihargai.</li>
+              <li>Gak suka dicuekin; kalau sayang, bakal total dan perhatian.</li>
+              <li>Humor & kelembutan adalah bahasa cinta utama—kecuali Wi‑Fi lemot, itu ujian iman.</li>
+              <li>Kalau sudah cinta, hal anehmu berubah jadi hal favoritku.</li>
+            </ul>
+          </motion.section>
+
+          {/* Work */}
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.6 }} className={`p-6 ${card} md:col-span-2`}>
+            <h2 className="text-xl font-bold mb-4 flex items-center gap-2"><Building2 className="w-5 h-5"/>Kerjaanku</h2>
+            <p className="text-neutral-100/90 leading-relaxed">
+              Aku kerja di dunia kripto: mengelola transaksi lintas negara, P2P, dan settlement global. 
+              Serius saat perlu, santai saat bisa. Transaksi favoritku? <b>tukar perhatian sama kamu</b>. 
+              Jam berapa pun, aku masih sempet nanyain “udah makan?” sambil kirimin foto bulan malam ini.
+            </p>
+          </motion.section>
+
+          {/* Facts */}
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }} className={`p-6 ${card}`}>
+            <h2 className="text-xl font-bold mb-4 flex items-center gap-2"><Baby className="w-5 h-5"/>Fakta Kecil</h2>
+            <ul className="grid grid-cols-2 gap-3 text-neutral-100/90 text-sm">
+              <li className="flex items-center gap-2"><Shirt className="w-4 h-4 text-fuchsia-400"/>Baju: XL (reg), L (slim)</li>
+              <li className="flex items-center gap-2"><Footprints className="w-4 h-4 text-fuchsia-400"/>Sepatu: 43</li>
+              <li className="flex items-center gap-2"><Shirt className="w-4 h-4 text-fuchsia-400"/>Celana: 34</li>
+              <li className="flex items-center gap-2"><Heart className="w-4 h-4 text-fuchsia-400"/>Cita‑cita: masuk surga (nanti jelasin ke istri soal bidadari 😅)</li>
+              <li className="col-span-2">2024: hidup tenang, damai, nol drama—semoga lanjut bareng kamu.</li>
+            </ul>
+          </motion.section>
+
+          {/* For Riza */}
+          <motion.section id="untuk-riza" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.6 }} className={`p-6 ${card} md:col-span-3`}
+          >
+            <h2 className="text-xl font-bold mb-4 flex items-center gap-2"><Heart className="w-5 h-5"/>Untuk Riza yang Lagi Aku Dekati</h2>
+            <div className="space-y-4 text-neutral-100/90 leading-relaxed">
+              <p><b>Hai, Riza.</b> Terima kasih sudah mau baca sampai sini—semoga halaman kecil ini bisa bikin kamu senyum, walau sedikit.</p>
+              <p>
+                Aku nggak janji bakal selalu romantis, tapi aku janji <b>nggak akan ngelewatin hal kecil</b> yang bikin kamu senyum.
+                Aku suka denger cerita harianmu—bahkan yang menurutmu sepele. Karena dari hal kecil, aku bisa lihat dunia versi kamu.
+              </p>
+              <p>
+                Kalau suatu malam kamu ngerasa sendirian, lihatlah bulan. Kita mungkin di kota berbeda,
+                tapi pemandangannya sama. <i>Itu caraku bilang: aku di sini.</i>
+              </p>
+              <p>
+                Mari saling jaga, saling bercanda, dan saling jadi rumah.
+                Selebihnya biar Tuhan yang tulis. Kita cukup baca—sambil tertawa.
+              </p>
+              <p className="text-sm opacity-80">“Appreciate small things — they might just be the big things one day.”</p>
+            </div>
+          </motion.section>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="px-6 pb-12">
+        <div className="max-w-5xl mx-auto text-center text-neutral-400 text-sm">
+          © {new Date().getFullYear()} Yolan Maulana • Dibuat dengan humor lembut, mie ayam kecil, dan cahaya bulan.
+        </div>
+      </footer>
+    </div>
+  )
+}
+"""
+open(f"{project_dir}/src/App.jsx","w").write(app_jsx)
+
+# README with deployment steps
+readme = """# Yolan × Riza — Romantic Profile (Vite + React)
+
+A small, elegant landing page to share with Riza. Built with React, Tailwind, Framer Motion, and Lucide icons.
+
+## Local Preview
+1. Install Node.js 18+
+2. In terminal:
+   ```bash
+   npm install
+   npm run dev
